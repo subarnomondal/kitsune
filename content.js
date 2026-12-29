@@ -162,9 +162,43 @@ function injectCSS() {
             opacity: 1 !important;
             background: rgba(255,255,255,0.1) !important;
         }
-        #cr-floating-menu div {
+        #cr-floating-menu > div {
             display: flex; align-items: center; justify-content: space-between;
             gap: 12px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9);
+        }
+        #cr-floating-menu .cr-shortcuts {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 6px 12px; margin-top: 4px; padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.55);
+        }
+        #cr-floating-menu .cr-shortcut-item {
+            display: flex; align-items: center; justify-content: flex-start;
+            gap: 6px; white-space: nowrap;
+        }
+        #cr-floating-menu .cr-shortcuts kbd {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.4;
+        }
+        #cr-btn-chat.cr-btn-glass {
+            background: linear-gradient(135deg, rgba(255,0,204,0.28), rgba(51,51,255,0.28)) !important;
+            border-color: rgba(255,0,204,0.45) !important;
+        }
+        #cr-btn-chat.cr-btn-glass:hover {
+            background: linear-gradient(135deg, rgba(255,0,204,0.42), rgba(51,51,255,0.42)) !important;
+        }
+        #cr-btn-spd-down.cr-btn-glass,
+        #cr-btn-spd-up.cr-btn-glass {
+            padding: 4px 10px !important;
+            flex: 0 0 auto !important;
         }
         .cr-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
         .cr-switch input { opacity: 0; width: 0; height: 0; }
@@ -451,12 +485,15 @@ function injectUI() {
             <button id="cr-btn-screen" class="cr-btn-glass" title="Screenshot">SNAP</button>
         </div>
         <div style="margin-top:8px;">
-            <button id="cr-btn-chat" class="cr-btn-glass" title="Toggle AI Chat" style="background: linear-gradient(45deg, rgba(255,0,204,0.3), rgba(51,51,255,0.3)); border-color: rgba(255,0,204,0.5); font-weight: bold; width: 100%;">AI CHAT</button>
+            <button id="cr-btn-chat" class="cr-btn-glass" title="Toggle AI Chat" style="font-weight: bold; width: 100%;">AI CHAT</button>
         </div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,255,255,0.3); margin-top:8px; flex-direction:column; align-items:flex-start; gap:2px; letter-spacing:0.5px;">
-            <div style="display:flex; width:100%; justify-content:space-between;"><span>&lt; / &gt;</span><span>Speed</span></div>
-            <div style="display:flex; width:100%; justify-content:space-between;"><span>N / S</span><span>Skip 85s / Snap</span></div>
-            <div style="display:flex; width:100%; justify-content:space-between;"><span>P / T / L</span><span>PiP / Theatre / Lucid</span></div>
+        <div class="cr-shortcuts">
+            <span class="cr-shortcut-item"><kbd>&lt; / &gt;</kbd><span>Speed</span></span>
+            <span class="cr-shortcut-item"><kbd>N</kbd><span>Skip 85s</span></span>
+            <span class="cr-shortcut-item"><kbd>S</kbd><span>Snap</span></span>
+            <span class="cr-shortcut-item"><kbd>P</kbd><span>PiP</span></span>
+            <span class="cr-shortcut-item"><kbd>T</kbd><span>Theatre</span></span>
+            <span class="cr-shortcut-item"><kbd>L</kbd><span>Lucid</span></span>
         </div>
     `;
 
