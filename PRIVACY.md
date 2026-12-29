@@ -28,6 +28,7 @@ Kitsune communicates with the following external services:
 | [AniList API](https://graphql.anilist.co) | Optional progress sync & scores | Anime title, episode number + your AniList token |
 | [MyAnimeList API](https://myanimelist.net) | Optional progress sync | Anime title, episode number + your MAL OAuth token |
 | [Microsoft Edge TTS](https://speech.platform.bing.com) | Optional AI dubbing audio | Subtitle text + selected voice |
+| [GitHub Raw](https://raw.githubusercontent.com) | Check for newer extension versions (once every 24h) | None (read-only fetch of `manifest.json`) |
 
 ## Third-Party Access
 

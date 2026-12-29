@@ -1,6 +1,9 @@
 const extAPI = typeof browser !== 'undefined' ? browser : chrome;
 
 const MAX_CHAT_HISTORY = 50;
+const REPO_URL = 'https://github.com/subarnomondal/kitsune';
+const UPDATE_MANIFEST_URL = 'https://raw.githubusercontent.com/subarnomondal/kitsune/main/manifest.json';
+const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const ALLOWED_IMPORT_KEYS = new Set([
     'crConfig',
     'openRouterAPIKey',
@@ -31,6 +34,17 @@ function openCrunchyrollSearch(title) {
     extAPI.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         if (tabs[0]) extAPI.tabs.update(tabs[0].id, { url });
     });
+}
+
+function isNewerVersion(remote, local) {
+    const r = String(remote || '').split('.').map((n) => parseInt(n, 10) || 0);
+    const l = String(local || '').split('.').map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(r.length, l.length);
+    for (let i = 0; i < len; i++) {
+        if ((r[i] || 0) > (l[i] || 0)) return true;
+        if ((r[i] || 0) < (l[i] || 0)) return false;
+    }
+    return false;
 }
 
 function getNextJstBroadcast(jstDay, jstTime, now = new Date()) {
@@ -1332,4 +1346,63 @@ ${moodContext}
             });
         }
     }
+
+    // --- Update Notifier ---
+    function showUpdateBanner(latestVersion, state) {
+        const banner = document.getElementById('update-banner');
+        const text = document.getElementById('update-banner-text');
+        const openBtn = document.getElementById('update-open-btn');
+        const dismissBtn = document.getElementById('update-dismiss-btn');
+        if (!banner || !text) return;
+
+        text.textContent = `Update available: v${latestVersion}`;
+        banner.style.display = 'flex';
+        if (openBtn) {
+            openBtn.onclick = () => extAPI.tabs.create({ url: REPO_URL });
+        }
+        if (dismissBtn) {
+            dismissBtn.onclick = () => {
+                banner.style.display = 'none';
+                extAPI.storage.local.set({ updateCheck: { ...state, dismissedVersion: latestVersion } });
+            };
+        }
+    }
+
+    function checkForUpdates() {
+        const localVersion = extAPI.runtime.getManifest?.().version || '0';
+        const badge = document.getElementById('version-badge');
+        if (badge) badge.textContent = `v${localVersion}`;
+
+        extAPI.storage.local.get(['updateCheck'], async (result) => {
+            const cached = result.updateCheck || {};
+            const now = Date.now();
+            if (cached.latestVersion && cached.checkedAt && (now - cached.checkedAt) < UPDATE_CHECK_INTERVAL_MS) {
+                if (isNewerVersion(cached.latestVersion, localVersion) && cached.dismissedVersion !== cached.latestVersion) {
+                    showUpdateBanner(cached.latestVersion, cached);
+                }
+                return;
+            }
+            try {
+                const res = await fetch(UPDATE_MANIFEST_URL, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+                if (!res.ok) return;
+                const remoteManifest = await res.json();
+                const latestVersion = typeof remoteManifest?.version === 'string' ? remoteManifest.version.trim() : '';
+                if (!latestVersion) return;
+
+                const nextState = {
+                    checkedAt: now,
+                    latestVersion,
+                    dismissedVersion: cached.dismissedVersion || ''
+                };
+                extAPI.storage.local.set({ updateCheck: nextState });
+                if (isNewerVersion(latestVersion, localVersion) && nextState.dismissedVersion !== latestVersion) {
+                    showUpdateBanner(latestVersion, nextState);
+                }
+            } catch {
+                // Offline or blocked — fail silently.
+            }
+        });
+    }
+
+    checkForUpdates();
 });

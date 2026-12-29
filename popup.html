@@ -21,9 +21,17 @@
                     <div style="width:6px; height:6px; background:#fff; border-radius:50%; box-shadow:0 0 10px #fff; animation:pulse 2s infinite;"></div>
                     <span style="font-family:var(--font-mono); font-size:9px; color:var(--text-secondary);">SYNCED</span>
                 </div>
-                <div class="version-badge">v5.0</div>
+                <div class="version-badge" id="version-badge">v5.0</div>
             </div>
         </header>
+
+        <div id="update-banner" class="update-banner" style="display:none;">
+            <span id="update-banner-text">Update available</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button id="update-open-btn" class="update-btn">UPDATE</button>
+                <button id="update-dismiss-btn" class="update-dismiss" title="Dismiss" aria-label="Dismiss update notice">×</button>
+            </div>
+        </div>
 
         <!-- Dashboard -->
         <div id="dashboard" class="tab-content active">

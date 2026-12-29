@@ -30,6 +30,7 @@
     "https://graphql.anilist.co/*",
     "https://myanimelist.net/*",
     "https://api.myanimelist.net/*",
+    "https://raw.githubusercontent.com/*",
     "wss://speech.platform.bing.com/*"
   ],
   "side_panel": {
