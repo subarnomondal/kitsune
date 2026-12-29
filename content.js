@@ -124,6 +124,9 @@ function injectCSS() {
             filter: blur(0px) !important;
         }
         #cr-floating-menu {
+            --cr-dur: 380ms;
+            --cr-op-dur: 260ms;
+            --cr-delay-scale: 0;
             position: fixed; bottom: 90px; right: 24px; width: 280px;
             background: rgba(10, 10, 10, 0.68); border: 1px solid rgba(255,255,255,0.1);
             border-radius: 999px;
@@ -136,10 +139,10 @@ function injectCSS() {
             opacity: 0; visibility: hidden; pointer-events: none;
             will-change: transform, opacity, border-radius;
             transition:
-                transform 0.28s cubic-bezier(0.32, 0, 0.67, 0),
-                opacity 0.2s ease,
-                border-radius 0.28s cubic-bezier(0.32, 0, 0.67, 0),
-                visibility 0s linear 0.28s;
+                transform var(--cr-dur) cubic-bezier(0.4, 0, 0.2, 1),
+                opacity var(--cr-op-dur) ease-out,
+                border-radius var(--cr-dur) cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0s linear var(--cr-dur);
             font-family: system-ui, -apple-system, sans-serif;
             box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.12);
         }
@@ -148,9 +151,9 @@ function injectCSS() {
             border-radius: 22px;
             transform: translate3d(0, 0, 0) scale(1);
             transition:
-                transform 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
-                opacity 0.24s ease,
-                border-radius 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                transform var(--cr-dur) cubic-bezier(0.34, 1.32, 0.64, 1),
+                opacity var(--cr-op-dur) ease,
+                border-radius var(--cr-dur) cubic-bezier(0.22, 1, 0.36, 1),
                 visibility 0s linear 0s;
         }
         #cr-floating-toggle {
@@ -173,7 +176,7 @@ function injectCSS() {
             transform: scale(0.86);
         }
         #cr-floating-toggle svg {
-            animation: cr-icon-pop 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
+            animation: cr-icon-pop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
         }
         @keyframes cr-icon-pop {
             0% { opacity: 0; transform: scale(0.5) rotate(-35deg); }
@@ -190,20 +193,20 @@ function injectCSS() {
             display: flex; align-items: center; justify-content: space-between;
             gap: 12px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9);
             opacity: 0; transform: translateY(8px) scale(0.96);
-            transition: opacity 0.16s ease, transform 0.2s ease;
+            transition: opacity var(--cr-op-dur) ease, transform var(--cr-dur) ease;
         }
         #cr-floating-menu.open > div {
             opacity: 1; transform: translateY(0) scale(1);
-            transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity var(--cr-op-dur) ease, transform var(--cr-dur) cubic-bezier(0.22, 1, 0.36, 1);
         }
-        #cr-floating-menu.open > div:nth-child(2) { transition-delay: 0.03s; }
-        #cr-floating-menu.open > div:nth-child(3) { transition-delay: 0.05s; }
-        #cr-floating-menu.open > div:nth-child(4) { transition-delay: 0.07s; }
-        #cr-floating-menu.open > div:nth-child(5) { transition-delay: 0.09s; }
-        #cr-floating-menu.open > div:nth-child(6) { transition-delay: 0.11s; }
-        #cr-floating-menu.open > div:nth-child(7) { transition-delay: 0.13s; }
-        #cr-floating-menu.open > div:nth-child(8) { transition-delay: 0.15s; }
-        #cr-floating-menu.open > div:nth-child(n+9) { transition-delay: 0.17s; }
+        #cr-floating-menu.open > div:nth-child(2) { transition-delay: calc(0.03s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(3) { transition-delay: calc(0.05s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(4) { transition-delay: calc(0.07s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(5) { transition-delay: calc(0.09s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(6) { transition-delay: calc(0.11s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(7) { transition-delay: calc(0.13s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(8) { transition-delay: calc(0.15s * var(--cr-delay-scale)); }
+        #cr-floating-menu.open > div:nth-child(n+9) { transition-delay: calc(0.17s * var(--cr-delay-scale)); }
         @media (prefers-reduced-motion: reduce) {
             #cr-floating-menu, #cr-floating-menu > div, #cr-floating-toggle, #cr-floating-toggle svg, #kitsune-chat-overlay {
                 transition: none !important;
@@ -211,24 +214,26 @@ function injectCSS() {
             }
         }
         #kitsune-chat-overlay {
+            --cr-dur: 360ms;
+            --cr-op-dur: 240ms;
             transform-origin: bottom right;
             transform: translate3d(0, 24px, 0) scale(0.84);
             opacity: 0; visibility: hidden; pointer-events: none;
             border-radius: 36px;
             transition:
-                transform 0.28s cubic-bezier(0.32, 0, 0.67, 0),
-                opacity 0.2s ease,
-                border-radius 0.28s ease,
-                visibility 0s linear 0.28s;
+                transform var(--cr-dur) cubic-bezier(0.4, 0, 0.2, 1),
+                opacity var(--cr-op-dur) ease-out,
+                border-radius var(--cr-dur) cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0s linear var(--cr-dur);
         }
         #kitsune-chat-overlay.open {
             transform: translate3d(0, 0, 0) scale(1);
             opacity: 1; visibility: visible; pointer-events: auto;
             border-radius: 16px;
             transition:
-                transform 0.5s cubic-bezier(0.34, 1.28, 0.64, 1),
-                opacity 0.24s ease,
-                border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform var(--cr-dur) cubic-bezier(0.34, 1.28, 0.64, 1),
+                opacity var(--cr-op-dur) ease,
+                border-radius var(--cr-dur) cubic-bezier(0.22, 1, 0.36, 1),
                 visibility 0s linear 0s;
         }
         #cr-floating-menu .cr-shortcuts {
@@ -591,11 +596,13 @@ function injectUI() {
     });
 
     const handleMenuToggle = () => {
-        menu.classList.toggle('open');
-        const isOpen = menu.classList.contains('open');
-        toggleBtn.innerHTML = isOpen ? CLOSE_ICON_SVG : KITSUNE_ICON_SVG;
-        toggleBtn.style.background = isOpen ? '#fff' : 'rgba(10, 10, 10, 0.65)';
-        toggleBtn.style.color = isOpen ? '#000' : '#fff';
+        const willOpen = !menu.classList.contains('open');
+        const frac = setSpringOpen(menu, willOpen, 0.18, 520, 380);
+        toggleBtn.innerHTML = willOpen ? CLOSE_ICON_SVG : KITSUNE_ICON_SVG;
+        const iconSvg = toggleBtn.querySelector('svg');
+        if (iconSvg) iconSvg.style.animationDuration = `${Math.max(100, Math.round(280 * frac))}ms`;
+        toggleBtn.style.background = willOpen ? '#fff' : 'rgba(10, 10, 10, 0.65)';
+        toggleBtn.style.color = willOpen ? '#000' : '#fff';
     };
 
     toggleBtn.addEventListener('click', handleMenuToggle);
@@ -976,6 +983,23 @@ function injectAIChatOverlay() {
     sendBtn.addEventListener('click', sendChatMessage);
 }
 
+function setSpringOpen(el, willOpen, closedScale = 0.18, openMs = 520, closeMs = 280) {
+    const raw = getComputedStyle(el).transform;
+    const currentScale = raw && raw !== 'none'
+        ? new DOMMatrixReadOnly(raw).a
+        : (el.classList.contains('open') ? 1 : closedScale);
+    const span = 1 - closedScale;
+    const rawFrac = willOpen ? (1 - currentScale) / span : (currentScale - closedScale) / span;
+    const frac = Math.max(0.12, Math.min(1, Number.isFinite(rawFrac) ? rawFrac : 1));
+    const durMs = Math.round((willOpen ? openMs : closeMs) * frac);
+    el.style.setProperty('--cr-dur', `${durMs}ms`);
+    el.style.setProperty('--cr-op-dur', `${Math.round(durMs * 0.68)}ms`);
+    el.style.setProperty('--cr-delay-scale', willOpen ? frac.toFixed(2) : '0');
+    el.classList.toggle('open', willOpen);
+    return frac;
+}
+
+let chatFocusTimer = null;
 function toggleAIChatOverlay() {
     let overlay = document.getElementById('kitsune-chat-overlay');
     if (!overlay) {
@@ -986,9 +1010,12 @@ function toggleAIChatOverlay() {
     }
 
     const willOpen = !overlay.classList.contains('open');
-    overlay.classList.toggle('open', willOpen);
+    setSpringOpen(overlay, willOpen, 0.84, 500, 360);
+    clearTimeout(chatFocusTimer);
     if (willOpen) {
-        setTimeout(() => document.getElementById('k-chat-input')?.focus(), 120);
+        chatFocusTimer = setTimeout(() => {
+            if (overlay.classList.contains('open')) document.getElementById('k-chat-input')?.focus();
+        }, 120);
     }
 }
 
