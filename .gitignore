@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+*.zip
+*.crx
+*.pem
+*.xpi
+
+# Personal / Sensitive
+*.env
+*.key
+.env.local
+
+# Gemini agent files
+.gemini/
+.agents/

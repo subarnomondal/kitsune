@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kitsune -- Crunchyroll Enhancer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <img src="images/kitsune_logo.png" class="logo-icon" alt="Kitsune">
+                <div class="logo-text">KITSUNE</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <div style="width:6px; height:6px; background:#fff; border-radius:50%; box-shadow:0 0 10px #fff; animation:pulse 2s infinite;"></div>
+                    <span style="font-family:var(--font-mono); font-size:9px; color:var(--text-secondary);">SYNCED</span>
+                </div>
+                <div class="version-badge">v5.0</div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content active">
+            <div class="hero">
+                <h1 data-dynamic="profile-display">Hello, User</h1>
+                <p>Oracle synchronized and ready.</p>
+            </div>
+
+            <div class="section">
+                <div class="mood-grid">
+                    <div class="mood-btn" data-mood="action">ACTION</div>
+                    <div class="mood-btn" data-mood="emotional">EMOTIONAL</div>
+                    <div class="mood-btn" data-mood="chill">CHILL</div>
+                    <div class="mood-btn" data-mood="mind-bending">CEREBRAL</div>
+                </div>
+
+                <div class="glass-panel" id="countdown-widget" style="display:none; padding:16px; margin-bottom:24px; text-align:center;">
+                    <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin-bottom:4px;">NEXT EPISODE</div>
+                    <div id="countdown-anime" style="font-size:14px; font-weight:500; margin-bottom:8px;">--</div>
+                    <div id="countdown-timer" style="font-family:var(--font-mono); font-size:24px; font-weight:700;">--:--:--</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card btn-nav" data-target="recommender">
+                    <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                    <span>Aura Oracle</span>
+                </div>
+                <div class="card btn-nav" data-target="nexus">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                    <span>Wiki Nexus</span>
+                </div>
+                <div class="card btn-nav" data-target="pulse">
+                    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <span>Relay Pulse</span>
+                </div>
+                <div class="card btn-nav" data-target="new-arrivals">
+                    <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>
+                    <span>Trend Relay</span>
+                </div>
+                <div class="card btn-nav" data-target="dub-finder">
+                    <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                    <span>Dub Finder</span>
+                </div>
+                <div class="card btn-nav" data-target="watchlist">
+                    <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Watchlist</span>
+                </div>
+            </div>
+
+            <div class="section" style="margin-top: 16px;">
+                <button class="btn-nav" data-target="ai-recommend" style="width: 100%; padding: 16px; background: linear-gradient(45deg, rgba(255,0,204,0.15), rgba(51,51,255,0.15)); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; color: #fff; font-family: var(--font-body); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                    Smart Recommendations
+                </button>
+            </div>
+
+            <div class="section" style="display:flex; justify-content:space-between; border-top:1px solid var(--glass-border); padding-top:24px; margin-top:8px;">
+                <div>
+                    <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary);">EPISODES</div>
+                    <div style="font-size:18px; font-weight:500;" id="stat-watched">0</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary);">WATCHLIST</div>
+                    <div style="font-size:18px; font-weight:500;" id="stat-watchlist">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Pill Nav -->
+        <nav>
+            <button class="nav-btn active" data-target="dashboard" title="Dashboard" aria-label="Dashboard">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <button class="nav-btn" data-target="recommender" title="Aura Oracle" aria-label="Aura Oracle">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="nav-btn" data-target="history" title="Archives" aria-label="Archives">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </button>
+            <button class="nav-btn" id="settings-btn" data-target="settings" title="Settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            </button>
+        </nav>
+
+        <!-- Nexus -->
+        <div id="nexus" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Wiki Nexus</h2>
+            </div>
+            <div class="section">
+                <div id="nexus-loading" class="glass-panel" style="text-align:center; padding:40px 20px;">Tuning into the Kitsune Network...</div>
+                <div id="nexus-content" style="display:none;" class="glass-panel"></div>
+            </div>
+        </div>
+
+        <!-- Pulse -->
+        <div id="pulse" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Relay Pulse</h2>
+            </div>
+            <div class="section">
+                <div id="loading-pulse" class="glass-panel" style="text-align:center; padding:40px 20px;">Intercepting broadcast signals...</div>
+                <div id="pulse-schedule" class="glass-panel"></div>
+            </div>
+        </div>
+
+        <!-- Aura Oracle Chat -->
+        <div id="recommender" class="tab-content">
+            <div class="sub-header" style="justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <h2 data-dynamic="ai-name">Aura Oracle</h2>
+                </div>
+                <button id="clear-chat" style="background:none; border:none; color:var(--text-secondary); font-family:var(--font-mono); font-size:9px; letter-spacing:1px; cursor:pointer;">CLEAR RECORDS</button>
+            </div>
+            <div id="chat-container" class="chat-container"></div>
+            <div class="chat-input-area">
+                <input type="text" id="ai-input" class="chat-input" placeholder="Ask anything...">
+                <button id="ai-send" class="chat-send">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+            <div style="padding:0 24px;">
+                <select id="model-select">
+                    <option value="openrouter/auto">Auto Route (Fastest)</option>
+                    <option value="deepseek/deepseek-r1:free">DeepSeek R1 (Free)</option>
+                    <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (Free)</option>
+                    <option value="qwen/qwen-2.5-coder-32b-instruct:free">Qwen 2.5 Coder (Free)</option>
+                    <option value="mistralai/mistral-nemo:free">Mistral Nemo (Free)</option>
+                    <option value="nvidia/llama-3.1-nemotron-70b-instruct:free">Llama 3.1 Nemotron (Free)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- AI Recommender -->
+        <div id="ai-recommend" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>AI Recommender</h2>
+            </div>
+            <div class="section" style="text-align: center;">
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+                    Our AI will analyze your watch history and current craving to generate a deep psychological taste profile and personalized recommendations.
+                </p>
+                <div class="chat-input-area" style="padding: 0; margin-bottom: 16px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; box-shadow: var(--glass-glow);">
+                    <input type="text" id="ai-craving-input" class="chat-input" placeholder="Craving something specific? (Optional)" style="border: none !important; background: transparent !important; box-shadow: none !important;">
+                    <button id="btn-scan-history" class="chat-send" style="margin-right: 4px; background: linear-gradient(45deg, #ff00cc, #3333ff);" title="Scan History & Generate Recommendations">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 16px; font-style: italic;">
+                    Press the send button to scan your history & generate recommendations.
+                </div>
+            </div>
+            <div class="section">
+                <div id="ai-recommend-loading" style="display:none; text-align:center; padding: 20px;">
+                    <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); animation: pulse 1.5s infinite;">Processing Neural Network...</div>
+                </div>
+                <div id="ai-taste-profile" style="display:none; padding: 16px; background: rgba(51,51,255,0.1); border: 1px solid rgba(51,51,255,0.3); border-radius: 12px; margin-bottom: 16px;">
+                    <div style="font-family: var(--font-mono); font-size: 10px; color: #aaa; margin-bottom: 6px; letter-spacing: 1px;">PSYCHOLOGICAL TASTE PROFILE</div>
+                    <div id="ai-taste-text" style="font-size: 13px; line-height: 1.5; color: #fff;"></div>
+                </div>
+                <div id="ai-recommend-results" style="display:flex; flex-direction:column; gap:16px;">
+                    <!-- Recommendation cards will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend Relay -->
+        <div id="new-arrivals" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Trending Now</h2>
+            </div>
+            <div class="section">
+                <div id="loading-arrivals" class="glass-panel" style="text-align:center; padding:40px 20px;">Scanning the network...</div>
+                <div id="anime-grid" class="grid" style="padding:0;"></div>
+            </div>
+        </div>
+
+        <!-- Dub Finder -->
+        <div id="dub-finder" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Dub Finder</h2>
+            </div>
+            <div class="section">
+                <!-- Stitch UI Layout: Dub Finder Filters -->
+                <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
+                    <!-- Row 1: 50/50 split -->
+                    <div style="display:flex; gap:12px;">
+                        <select id="filter-genre" style="flex:1;">
+                            <option value="" selected>All Genres</option>
+                            <option value="1">Action</option>
+                            <option value="2">Adventure</option>
+                            <option value="5">Avant Garde</option>
+                            <option value="46">Award Winning</option>
+                            <option value="28">Boys Love</option>
+                            <option value="4">Comedy</option>
+                            <option value="8">Drama</option>
+                            <option value="10">Fantasy</option>
+                            <option value="26">Girls Love</option>
+                            <option value="47">Gourmet</option>
+                            <option value="14">Horror</option>
+                            <option value="7">Mystery</option>
+                            <option value="22">Romance</option>
+                            <option value="24">Sci-Fi</option>
+                            <option value="36">Slice of Life</option>
+                            <option value="30">Sports</option>
+                            <option value="37">Supernatural</option>
+                            <option value="41">Suspense</option>
+                        </select>
+                        <select id="filter-season" style="flex:1;">
+                            <option value="" selected>All Seasons</option>
+                            <option value="winter">Winter</option>
+                            <option value="spring">Spring</option>
+                            <option value="summer">Summer</option>
+                            <option value="fall">Fall</option>
+                        </select>
+                    </div>
+                    <!-- Row 2: 33/33/33 split -->
+                    <div style="display:flex; gap:12px;">
+                        <input type="number" id="filter-year" placeholder="Year" style="flex:1; text-align:center;">
+                        <select id="filter-type" style="flex:1; text-align:center;">
+                            <option value="" selected>Dub & Sub</option>
+                            <option value="dub">Dub Only</option>
+                        </select>
+                        <select id="filter-lang" style="flex:1; text-align:center;">
+                            <option value="" selected>All Langs</option>
+                            <option value="english">EN</option>
+                            <option value="hindi">HI</option>
+                            <option value="bengali">BN</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div style="margin-bottom:24px;">
+                    <div class="glass-panel" style="display:flex; align-items:center; border-radius:999px; padding:12px 16px; margin-bottom:12px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-right:8px; color:var(--text-secondary);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="filter-search" placeholder="Search title or ID..." style="background:transparent; border:none; color:var(--text-primary); outline:none; width:100%; box-shadow:none;">
+                    </div>
+                    <button id="apply-filters" class="btn-solid" style="letter-spacing:2px;">SEARCH DATABASE</button>
+                </div>
+                <div id="loading-dubs" class="glass-panel" style="display:none; text-align:center; padding:40px 20px;">Finding results...</div>
+                <div id="dub-grid" class="grid" style="padding:0;"></div>
+            </div>
+        </div>
+
+        <!-- Watchlist -->
+        <div id="watchlist" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Watchlist</h2>
+            </div>
+            <div class="section">
+                <div id="watchlist-container" class="grid" style="padding:0;"></div>
+            </div>
+        </div>
+
+        <!-- History -->
+        <div id="history" class="tab-content">
+            <div class="sub-header" style="justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <h2>Archives</h2>
+                </div>
+                <button id="clear-history" title="Clear Watch History" aria-label="Clear Watch History" style="background:none; border:none; color:var(--text-secondary); cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
+            </div>
+            <div class="section">
+                <div id="history-list" class="glass-panel" style="padding:0; overflow:hidden;"></div>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="tab-content">
+            <div class="sub-header">
+                <button class="back-btn" data-target="dashboard"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="m15 18-6-6 6-6"/></svg></button>
+                <h2>Settings</h2>
+            </div>
+
+            <div class="section">
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin-bottom:8px; letter-spacing:1px;">ENHANCEMENTS</div>
+                
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Auto-Skip Intro</div>
+                        <div class="toggle-sub">Skip intros and credits</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-skip"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Absolute Binge Mode</div>
+                        <div class="toggle-sub">Auto-next on ending theme</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-binge"><span class="slider"></span></label>
+                </div>
+                
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Auto-Max Quality</div>
+                        <div class="toggle-sub">Force highest video resolution</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-maxquality"><span class="slider"></span></label>
+                </div>
+                
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Theatre Mode</div>
+                        <div class="toggle-sub">Fullscreen-like immersive video</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-theatre"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Blur Spoilers</div>
+                        <div class="toggle-sub">Blur thumbnails until hovered</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="tg-blur"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Hide Comments</div>
+                        <div class="toggle-sub">Remove comment sections</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="tg-comments"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Hide Header/Footer</div>
+                        <div class="toggle-sub">Clean viewing experience</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="tg-header"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Ambient Glow</div>
+                        <div class="toggle-sub">Glow effect around video player</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="tg-glow"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Floating Menu</div>
+                        <div class="toggle-sub">Show in-page settings overlay</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-menu"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Lucid Mode</div>
+                        <div class="toggle-sub">GPU-enhanced video sharpening</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-lucid"><span class="slider"></span></label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Tab-Switch PiP</div>
+                        <div class="toggle-sub">Auto PiP when switching tabs</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-pip"><span class="slider"></span></label>
+                </div>
+
+                <div class="glass-panel" id="pop-lucid-intensity-row" style="display:none; padding:16px; margin-bottom:8px; align-items:center; gap:16px;">
+                    <div>
+                        <div class="toggle-label">Lucid Intensity</div>
+                    </div>
+                    <input type="range" id="pop-lucid-intensity" min="1" max="5" value="3" style="flex:1;">
+                    <div id="pop-lucid-level" style="font-family:var(--font-mono); font-weight:700;">3</div>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">ADVANCED FILTERS & AUDIO</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Volume Boost</span>
+                        <input type="range" id="audio-volume-boost" min="100" max="300" value="100" style="width:100px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Brightness</span>
+                        <input type="range" id="filter-brightness" min="50" max="150" value="100" style="width:100px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Contrast</span>
+                        <input type="range" id="filter-contrast" min="50" max="150" value="100" style="width:100px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Saturation</span>
+                        <input type="range" id="filter-saturation" min="50" max="200" value="100" style="width:100px;">
+                    </div>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">SUBTITLE STYLING</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Font</span>
+                        <select id="sub-font" style="width:100px; padding:2px; font-size:10px; background:rgba(0,0,0,0.5); color:#fff; border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+                            <option value="default">Default</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans</option>
+                            <option value="'OpenDyslexic', sans-serif">OpenDyslexic</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Font Size</span>
+                        <input type="range" id="sub-size" min="50" max="150" value="100" style="width:100px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Color</span>
+                        <input type="color" id="sub-color" value="#ffffff" style="width:100px; height:24px; border:none; background:none; cursor:pointer;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Background Opacity</span>
+                        <input type="range" id="sub-bg-opacity" min="0" max="100" value="0" style="width:100px;">
+                    </div>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">TRANSLATION & DUBBING</div>
+                
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Enable Translation</div>
+                        <div class="toggle-sub">Real-time subtitle sync</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-translate"><span class="slider"></span></label>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <select id="pop-sel-lang">
+                        <option value="bn">Bengali</option>
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-CN">Chinese (Simplified)</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ar">Arabic</option>
+                        <option value="tr">Turkish</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="th">Thai</option>
+                        <option value="id">Indonesian</option>
+                        <option value="it">Italian</option>
+                    </select>
+                </div>
+
+                <div class="toggle-row" style="margin-top: 16px;">
+                    <div>
+                        <div class="toggle-label" style="display:flex; align-items:center; gap:6px;">
+                            Enable AI Dubbing 
+                            <span style="background:rgba(51,51,255,0.2); color:#a2eeff; font-size:8px; padding:2px 6px; border-radius:4px; font-weight:bold;">NEURAL</span>
+                        </div>
+                        <div class="toggle-sub">Real-time Edge TTS audio synthesis</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="pop-tg-dubbing"><span class="slider"></span></label>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <select id="pop-sel-voice">
+                        <option value="en-US-AriaNeural">Aria (Female)</option>
+                        <option value="en-US-GuyNeural">Guy (Male)</option>
+                        <option value="ja-JP-NanamiNeural">Nanami (Japanese)</option>
+                        <option value="ja-JP-KeitaNeural">Keita (Japanese)</option>
+                        <option value="hi-IN-SwaraNeural">Swara (Hindi)</option>
+                        <option value="hi-IN-MadhurNeural">Madhur (Hindi)</option>
+                    </select>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">PERSONALIZATION</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <input type="text" id="user-name" placeholder="Your Name">
+                    <select id="user-gender">
+                        <option value="none">Prefer not to say</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="ai-custom-name" placeholder="Oracle Name (Default: Aura)">
+                    <select id="pop-start-tab">
+                        <option value="dashboard">Start Tab: Dashboard</option>
+                        <option value="recommender">Start Tab: Aura Oracle</option>
+                        <option value="pulse">Start Tab: Relay Pulse</option>
+                    </select>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">KEYBOARD SHORTCUTS</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Toggle Play/Pause</span>
+                        <input type="text" id="shortcut-play" value="Space" style="width:60px; text-align:center; padding:2px; font-size:12px;" maxlength="10">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Toggle Fullscreen</span>
+                        <input type="text" id="shortcut-fs" value="f" style="width:60px; text-align:center; padding:2px; font-size:12px;" maxlength="10">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px;">Skip Intro / Next Ep</span>
+                        <input type="text" id="shortcut-skip" value="n" style="width:60px; text-align:center; padding:2px; font-size:12px;" maxlength="10">
+                    </div>
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">INTEGRATIONS</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <input type="password" id="anilist-token" placeholder="AniList Personal Access Token">
+                    <input type="text" id="mal-client-id" placeholder="MyAnimeList Client ID">
+                </div>
+
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary); margin:24px 0 8px; letter-spacing:1px;">SECURITY & API</div>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+                    <input type="password" id="openrouter-key" placeholder="OpenRouter API Key (sk-or-...)">
+                    <button id="test-key-btn" class="btn-glass" style="padding:12px; font-size:10px; letter-spacing:1px; width:100%;">TEST KEY</button>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-bottom:24px;">
+                    <button id="export-data" class="btn-glass" style="flex:1;">EXPORT</button>
+                    <button id="import-data" class="btn-glass" style="flex:1;">IMPORT</button>
+                    <input type="file" id="import-file" accept=".json" style="display:none;">
+                </div>
+
+                <div id="settings-msg" style="text-align:center; font-size:12px; color:#4ade80; margin-bottom:16px; min-height:18px;"></div>
+                
+                <button id="save-settings" class="btn-solid">APPLY CHANGES</button>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

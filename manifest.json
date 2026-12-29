@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Kitsune",
+  "version": "5.0",
+  "description": "Kitsune -- Premium Crunchyroll enhancer with AI-powered anime intelligence.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "contextMenus",
+    "activeTab",
+    "identity"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.crunchyroll.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "host_permissions": [
+    "*://*.crunchyroll.com/*",
+    "https://openrouter.ai/*",
+    "https://translate.googleapis.com/*",
+    "https://translate.google.com/*",
+    "https://api.jikan.moe/*",
+    "https://graphql.anilist.co/*",
+    "https://myanimelist.net/*",
+    "https://api.myanimelist.net/*",
+    "wss://speech.platform.bing.com/*"
+  ],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kitsune",
+    "default_icon": {
+      "16": "icon_128.png",
+      "48": "icon_128.png",
+      "128": "icon_128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon_128.png",
+    "48": "icon_128.png",
+    "128": "icon_128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "kitsune@crunchyroll-enhancer",
+      "strict_min_version": "109.0"
+    },
+    "microsoft_edge": {
+      "id": "kitsune@crunchyroll-enhancer"
+    }
+  }
+}
